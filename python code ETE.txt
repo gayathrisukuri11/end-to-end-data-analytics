@@ -1,0 +1,30 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv("dataset_sample.csv")
+
+# Quick overview
+print("Head:")
+print(df.head())
+print("\nInfo:")
+print(df.info())
+print("\nDescribe:")
+print(df.describe())
+
+# Basic cleaning: drop rows with missing values
+df_clean = df.dropna()
+
+# Aggregate by Category
+summary = df_clean.groupby("Category")["Value"].sum().reset_index()
+print("\nSum of Value by Category:")
+print(summary)
+
+# Simple bar chart
+plt.figure(figsize=(6,4))
+plt.bar(summary["Category"], summary["Value"], color="#3b82f6")
+plt.title("Total Value by Category")
+plt.xlabel("Category")
+plt.ylabel("Total Value")
+plt.tight_layout()
+plt.show()
